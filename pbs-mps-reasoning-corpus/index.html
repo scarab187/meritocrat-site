@@ -420,4 +420,1334 @@
         "stage": 4,
         "name": "entitlement_payment",
         "question": "What valid legal, contractual, statutory, adjudicative, or governance warrant creates a consequence?",
-        "output": "lawfully_recognized_consequence_if_
+        "output": "lawfully_recognized_consequence_if_any",
+        "requires": [
+          "independent_warrant",
+          "identified_obligor",
+          "identified_beneficiary_or_rightsholder",
+          "defined_measure_or_amount",
+          "defined_trigger",
+          "defined_duration",
+          "defined_dispute_process",
+          "jurisdictional_analysis"
+        ]
+      }
+    ],
+
+    "transition_warrants": [
+      {
+        "from": "contribution_assertion",
+        "to": "provenance_record",
+        "requires": [
+          "identity_or_lawful_pseudonymity",
+          "evidence_source",
+          "timestamp_or_temporal_context",
+          "scope",
+          "relevance",
+          "verification_status",
+          "permissions",
+          "correction_process"
+        ]
+      },
+      {
+        "from": "provenance",
+        "to": "performance",
+        "requires": [
+          "domain_valid_measure",
+          "specified_conditions",
+          "baseline",
+          "data_quality",
+          "measurement_limitations",
+          "independence_or_conflict_disclosure"
+        ]
+      },
+      {
+        "from": "performance",
+        "to": "attribution",
+        "requires": [
+          "causal_or_associational_model",
+          "counterfactual_or_comparator",
+          "interaction_treatment",
+          "substitution_treatment",
+          "persistence_assumption",
+          "sensitivity_analysis",
+          "uncertainty_disclosure"
+        ]
+      },
+      {
+        "from": "attribution",
+        "to": "allocation",
+        "requires": [
+          "explicit_allocation_rule",
+          "treatment_of_joint_contribution",
+          "treatment_of_prior_art_and_public_inputs",
+          "treatment_of_negative_contribution",
+          "treatment_of_missing_evidence",
+          "appeal_process"
+        ]
+      },
+      {
+        "from": "allocation",
+        "to": "entitlement",
+        "requires": [
+          "contract",
+          "statute",
+          "judgment",
+          "regulation",
+          "license",
+          "organizational_governance_rule",
+          "or_other_independently_valid_legal_basis"
+        ],
+        "rule": "An allocation without an independent warrant is analytical output, not a legal right."
+      },
+      {
+        "from": "entitlement",
+        "to": "payment_or_transfer",
+        "requires": [
+          "execution_mechanism",
+          "compliance_review",
+          "tax_and_accounting_treatment",
+          "auditability",
+          "fraud_controls",
+          "dispute_and_remedy_process"
+        ]
+      }
+    ],
+
+    "core_definitions": {
+      "contribution": {
+        "definition": "An identifiable input, act, judgment, resource, decision, expression, improvement, or sustained practice that may bear a causal relationship to an outcome.",
+        "status": "framework_definition"
+      },
+      "provenance": {
+        "definition": "The traceable history of relevant creation, contribution, custody, permissions, dependencies, transfers, claims, disputes, corrections, and consequential uses.",
+        "status": "framework_definition"
+      },
+      "performance_evidence": {
+        "definition": "Domain-appropriate observable evidence concerning outcomes associated with a documented asset, contribution, or contribution set.",
+        "status": "framework_definition"
+      },
+      "attribution": {
+        "definition": "An estimate of how documented inputs relate to an observed outcome, including marginal effects, interaction effects, persistence, substitution, counterfactual dependence, and uncertainty.",
+        "status": "framework_definition"
+      },
+      "desert": {
+        "definition": "A normative judgment concerning what recognition, reward, burden, or standing is morally appropriate.",
+        "status": "framework_definition"
+      },
+      "ownership": {
+        "definition": "A legally constituted bundle of claims, powers, privileges, immunities, duties, and limitations concerning a resource or interest.",
+        "status": "framework_definition"
+      },
+      "allocation": {
+        "definition": "A decision or rule assigning shares, responsibilities, recognition, or economic participation.",
+        "status": "framework_definition"
+      },
+      "entitlement": {
+        "definition": "A justified claim under the governing legal, contractual, moral, adjudicative, or institutional account.",
+        "status": "framework_definition"
+      },
+      "economic_participation": {
+        "definition": "A payment, royalty, license interest, revenue share, cooperative interest, statutory payment, transferable interest, or other economic consequence supported by an independent valid basis.",
+        "status": "framework_definition"
+      },
+      "recorded_contributor": {
+        "definition": "An identifiable or lawfully pseudonymous person whose alleged or verified contribution-related record may reasonably affect a decision concerning that person or a claimed contribution.",
+        "status": "proposed_procedural_definition"
+      },
+      "bounded_pilot": {
+        "definition": "A time- and scope-limited demonstration with predeclared participants, permitted data, comparator, rights, evaluation criteria, consequences if any, and stopping conditions.",
+        "status": "proposed_policy_definition"
+      },
+      "shadow_mode": {
+        "definition": "Operation of provenance, performance, and attribution processes without creating a new binding property right, unrestricted transferable interest, or automatic payment obligation.",
+        "status": "proposed_policy_definition"
+      },
+      "strongest_realistic_comparator": {
+        "definition": "The existing or simpler institution reasonably capable of performing the same function.",
+        "status": "proposed_evaluation_definition"
+      }
+    },
+
+    "claim_status_vocabulary": {
+      "established_external_premise": {
+        "meaning": "A proposition supported by cited independent authority."
+      },
+      "author_synthesis": {
+        "meaning": "The author's interpretation or integration of existing material."
+      },
+      "proposed_definition": {
+        "meaning": "A definition advanced for analytical or institutional use."
+      },
+      "proposed_architecture": {
+        "meaning": "A specified design not yet established as operationally superior."
+      },
+      "normative_argument": {
+        "meaning": "A moral, political, or institutional conclusion supported by stated premises."
+      },
+      "modeled_scenario": {
+        "meaning": "A conditional result dependent on assumptions, not an observed outcome."
+      },
+      "demonstration_requirement": {
+        "meaning": "A fact or performance condition that must be established through testing."
+      },
+      "unresolved_legal_question": {
+        "meaning": "A matter requiring instrument-specific legal analysis or authoritative determination."
+      },
+      "unresolved_empirical_question": {
+        "meaning": "A matter for which current evidence does not establish an answer."
+      },
+      "prohibited_claim": {
+        "meaning": "A conclusion that must not be presented as established from current PBS/MPS materials."
+      }
+    },
+
+    "axioms": [
+      {
+        "id": "A1",
+        "statement": "Evidence of contribution is not itself a moral verdict."
+      },
+      {
+        "id": "A2",
+        "statement": "Documentation of contribution does not automatically create ownership."
+      },
+      {
+        "id": "A3",
+        "statement": "Observed performance does not by itself establish causation."
+      },
+      {
+        "id": "A4",
+        "statement": "Attribution is an estimate under assumptions, not an infallible fact."
+      },
+      {
+        "id": "A5",
+        "statement": "Allocation does not create legal entitlement without an independent warrant."
+      },
+      {
+        "id": "A6",
+        "statement": "Entitlement does not necessarily require a tradeable instrument or secondary market."
+      },
+      {
+        "id": "A7",
+        "statement": "Market price, demand, or liquidity is not proof of contribution, authorship, ownership, desert, or entitlement."
+      },
+      {
+        "id": "A8",
+        "statement": "The relevant object is a defined contribution or evidentiary event, not the general worth of a person."
+      },
+      {
+        "id": "A9",
+        "statement": "Joint contribution must not be forced into false individual precision."
+      },
+      {
+        "id": "A10",
+        "statement": "A simpler institution should be preferred when it performs the relevant function more effectively, fairly, or cheaply."
+      },
+      {
+        "id": "A11",
+        "statement": "The value of institutional memory must exceed its full institutional cost."
+      },
+      {
+        "id": "A12",
+        "statement": "A defensible system must remain correctable even when it preserves an audit history."
+      }
+    ],
+
+    "normative_principles": [
+      {
+        "id": "N1",
+        "name": "evidence_before_entitlement",
+        "rule": "Preserve and evaluate relevant evidence before assigning a consequential right, burden, or payment."
+      },
+      {
+        "id": "N2",
+        "name": "dignity_independent_of_contribution",
+        "rule": "Dignity, citizenship, basic rights, equal legal status, and access to essential services must not depend on a contribution score."
+      },
+      {
+        "id": "N3",
+        "name": "procedural_standing",
+        "rule": "A person materially affected by a provenance process should possess meaningful rights to know, inspect, correct, contest, and appeal."
+      },
+      {
+        "id": "N4",
+        "name": "purpose_limitation",
+        "rule": "Evidence gathered for a defined provenance purpose should not be silently repurposed for unrelated surveillance, profiling, exclusion, or generalized ranking."
+      },
+      {
+        "id": "N5",
+        "name": "proportionality",
+        "rule": "The scope, duration, precision, and intrusiveness of recording should be proportionate to the legitimate decision purpose."
+      },
+      {
+        "id": "N6",
+        "name": "epistemic_humility",
+        "rule": "Uncertainty, missing evidence, model dependence, and rival explanations should be disclosed rather than converted into false precision."
+      },
+      {
+        "id": "N7",
+        "name": "anti_capture",
+        "rule": "No institution should possess unreviewable authority over evidence, measurement, attribution, adjudication, and payment."
+      },
+      {
+        "id": "N8",
+        "name": "comparative_institutionalism",
+        "rule": "PBS/MPS should be compared against realistic alternatives rather than against an artificial condition in which no alternative exists."
+      },
+      {
+        "id": "N9",
+        "name": "demonstration_before_expansion",
+        "rule": "Consequential expansion should follow bounded, comparative, independently evaluated demonstration."
+      },
+      {
+        "id": "N10",
+        "name": "technology_neutrality",
+        "rule": "No blockchain, token, smart contract, exchange, or particular vendor is required unless the use case independently justifies it."
+      }
+    ],
+
+    "recorded_contributor_rights": [
+      {
+        "right": "notice",
+        "minimum_content": [
+          "responsible_institution",
+          "purpose",
+          "evidence_categories",
+          "anticipated_use",
+          "retention_or_review_period",
+          "available_rights"
+        ]
+      },
+      {
+        "right": "access",
+        "minimum_content": [
+          "material_evidence",
+          "claim_status",
+          "source_or_attestation_class",
+          "material_inferences",
+          "consequential_uses",
+          "applicable_methodology"
+        ]
+      },
+      {
+        "right": "correction",
+        "minimum_content": [
+          "practical_error_reporting",
+          "submission_of_corrective_evidence",
+          "visible_dispute_status",
+          "operational_correction",
+          "preserved_audit_history"
+        ]
+      },
+      {
+        "right": "methodological_contestation",
+        "minimum_content": [
+          "value_function",
+          "baseline",
+          "comparator",
+          "counterfactual",
+          "materiality_threshold",
+          "interaction_treatment",
+          "substitution_treatment",
+          "persistence_assumption",
+          "allocation_rule"
+        ]
+      },
+      {
+        "right": "uncertainty_disclosure",
+        "minimum_content": [
+          "known_limits",
+          "sensitivity",
+          "confidence_or_range",
+          "distinction_between_fact_attestation_inference_estimate_and_determination"
+        ]
+      },
+      {
+        "right": "privacy_and_purpose_limitation",
+        "minimum_content": [
+          "data_minimization",
+          "role_appropriate_access",
+          "proportionate_retention",
+          "reuse_controls",
+          "protection_of_sensitive_information"
+        ]
+      },
+      {
+        "right": "independent_review",
+        "minimum_content": [
+          "reviewer_independence",
+          "evidence_submission",
+          "reasoned_decision",
+          "correction_authority",
+          "appropriate_escalation"
+        ]
+      },
+      {
+        "right": "prospective_exit",
+        "minimum_content": [
+          "exit_from_optional_future_use",
+          "preservation_of_lawful_obligations",
+          "preservation_of_legitimate_counterparty_evidence",
+          "distinction_between_exit_and_rewriting_history"
+        ]
+      },
+      {
+        "right": "anti_retaliation",
+        "minimum_content": [
+          "protection_for_good_faith_exercise_of_rights"
+        ]
+      }
+    ],
+
+    "prohibited_inferences": [
+      {
+        "if": "a_contribution_is_recorded",
+        "do_not_infer": [
+          "the_contribution_is_material",
+          "the_contributor_owns_the_output",
+          "the_contributor_is_owed_payment"
+        ]
+      },
+      {
+        "if": "an_asset_performs_well",
+        "do_not_infer": [
+          "a_specific_contributor_caused_the_performance",
+          "the_current_owner_created_all_value",
+          "market_price_equals_social_value"
+        ]
+      },
+      {
+        "if": "a_model_assigns_an_attribution_percentage",
+        "do_not_infer": [
+          "the_percentage_is_objectively_exact",
+          "the_percentage_is_a_legal_share",
+          "the_percentage_is_a_moral_desert_measure"
+        ]
+      },
+      {
+        "if": "an_allocation_is_approved_analytically",
+        "do_not_infer": [
+          "a_property_right_exists",
+          "a_security_exists",
+          "a_royalty_is_owed",
+          "a_payment_is_due"
+        ]
+      },
+      {
+        "if": "a_document_was_submitted_to_a_regulator",
+        "do_not_infer": [
+          "regulatory_approval",
+          "regulatory_endorsement",
+          "legal_classification",
+          "agency_commitment"
+        ]
+      },
+      {
+        "if": "a_bill_is_drafted",
+        "do_not_infer": [
+          "legislative_introduction",
+          "legislative_sponsorship",
+          "committee_approval",
+          "enactment"
+        ]
+      },
+      {
+        "if": "a_patent_application_exists",
+        "do_not_infer": [
+          "patent_grant",
+          "validity",
+          "enforceability",
+          "commercial_success"
+        ]
+      },
+      {
+        "if": "the_framework_is_coherent",
+        "do_not_infer": [
+          "unique_necessity",
+          "operational_viability",
+          "economic_superiority",
+          "production_scale_readiness"
+        ]
+      }
+    ],
+
+    "adequate_solution_requirements": [
+      "persistent_provenance",
+      "identity_and_evidence_verification",
+      "joint_contribution_representation",
+      "measurable_domain_valid_performance",
+      "uncertainty_aware_attribution",
+      "legal_enforceability",
+      "payment_or_market_infrastructure_if_needed",
+      "privacy_and_due_process",
+      "incentive_compatibility_and_anti_gaming",
+      "acceptable_all_in_administrative_cost"
+    ],
+
+    "credible_alternative_classes": [
+      "ordinary_employment_contract",
+      "intellectual_property_license",
+      "patent_or_copyright_regime",
+      "trade_secret_governance",
+      "collective_bargaining",
+      "profit_sharing",
+      "employee_equity",
+      "cooperative_ownership",
+      "collective_licensing",
+      "statutory_payment_right",
+      "prize_or_grant",
+      "tax_and_transfer_policy",
+      "public_registry_without_economic_rights",
+      "private_audit_or_certification",
+      "litigation_or_arbitration",
+      "no_additional_institution"
+    ],
+
+    "comparison_rule": {
+      "instruction": "Compare the proposed PBS/MPS implementation with the strongest realistic comparator.",
+      "dimensions": [
+        "evidence_quality",
+        "verification_cost",
+        "causal_validity",
+        "joint_contribution_handling",
+        "privacy",
+        "contestability",
+        "legal_operability",
+        "administrative_cost",
+        "gaming_resistance",
+        "distributional_effect",
+        "scalability",
+        "net_institutional_value"
+      ],
+      "decision": "If a simpler alternative performs the required function more reliably, fairly, or cheaply, prefer the alternative for that domain."
+    },
+
+    "objections": [
+      {
+        "id": "O1",
+        "name": "surveillance_risk",
+        "question": "Does contribution recording become generalized monitoring of the person?",
+        "required_response": [
+          "bounded_purpose",
+          "data_minimization",
+          "role_appropriate_access",
+          "retention_limits",
+          "no_general_human_worth_score",
+          "correction_and_appeal"
+        ]
+      },
+      {
+        "id": "O2",
+        "name": "false_precision",
+        "question": "Does attribution produce numerical confidence that the evidence cannot support?",
+        "required_response": [
+          "uncertainty_ranges",
+          "sensitivity_analysis",
+          "coalition_or_team_allocation",
+          "qualitative_findings_when_numbers_are_unjustified"
+        ]
+      },
+      {
+        "id": "O3",
+        "name": "causal_ambiguity",
+        "question": "Can the method distinguish correlation, necessity, sufficiency, substitution, and interaction?",
+        "required_response": [
+          "declared_causal_model",
+          "counterfactual",
+          "baseline",
+          "alternative_models",
+          "independent_validation"
+        ]
+      },
+      {
+        "id": "O4",
+        "name": "metric_gaming",
+        "question": "Will participants optimize recorded metrics rather than socially valuable outcomes?",
+        "required_response": [
+          "adversarial_testing",
+          "multi_measure_design",
+          "audit",
+          "manipulation_detection",
+          "stopping_conditions"
+        ]
+      },
+      {
+        "id": "O5",
+        "name": "claim_fragmentation",
+        "question": "Will excessive claims raise transaction cost or impair innovation?",
+        "required_response": [
+          "materiality_threshold",
+          "aggregation",
+          "claim_expiration",
+          "coalition_representation",
+          "de_minimis_rules",
+          "clearance_mechanism"
+        ]
+      },
+      {
+        "id": "O6",
+        "name": "commodification",
+        "question": "Should the relevant activity be priced or made transferable at all?",
+        "required_response": [
+          "domain_refusal_criteria",
+          "nonmarket_alternative",
+          "dignity_analysis",
+          "public_interest_analysis"
+        ]
+      },
+      {
+        "id": "O7",
+        "name": "institutional_capture",
+        "question": "Can the record keeper, oracle, attribution authority, or market operator control the result?",
+        "required_response": [
+          "separation_of_functions",
+          "conflict_disclosure",
+          "independent_review",
+          "public_method_documentation",
+          "auditability"
+        ]
+      },
+      {
+        "id": "O8",
+        "name": "administrative_overhead",
+        "question": "Does the apparatus consume more value than it preserves or distributes?",
+        "required_response": [
+          "all_in_cost_accounting",
+          "comparison_with_alternatives",
+          "net_value_threshold",
+          "termination_if_cost_exceeds_benefit"
+        ]
+      },
+      {
+        "id": "O9",
+        "name": "existing_law_conflict",
+        "question": "Does the implementation conflict with securities, intellectual-property, labor, privacy, tax, contract, or competition law?",
+        "required_response": [
+          "instrument_specific_legal_analysis",
+          "jurisdiction_specific_analysis",
+          "licensed_counsel",
+          "regulatory_or_legislative_authority_where_required"
+        ]
+      },
+      {
+        "id": "O10",
+        "name": "historical_incompleteness",
+        "question": "Does a partial record privilege recent, visible, or powerful participants?",
+        "required_response": [
+          "missingness_disclosure",
+          "prior_art_and_public_input_analysis",
+          "evidentiary_weighting",
+          "nonretroactivity_or_limited_retroactivity",
+          "appeal"
+        ]
+      }
+    ],
+
+    "bounded_pilot_protocol": {
+      "must_define_before_operation": [
+        "use_case",
+        "participants",
+        "permitted_data",
+        "strongest_realistic_comparator",
+        "evidence_fields",
+        "retention_rules",
+        "performance_measures",
+        "baselines",
+        "attribution_methods",
+        "alternative_models",
+        "uncertainty_disclosure",
+        "participant_rights",
+        "privacy_controls",
+        "security_controls",
+        "all_in_cost_accounting",
+        "independent_evaluation",
+        "adversarial_tests",
+        "stopping_conditions",
+        "legal_basis_for_each_consequence"
+      ],
+      "recommended_order": [
+        "study",
+        "stakeholder_process",
+        "preregistration",
+        "shadow_mode",
+        "independent_evaluation",
+        "limited_economic_phase_if_warranted",
+        "legislative_or_governance_review",
+        "narrow_expand_or_stop"
+      ],
+      "must_not_presume": [
+        "new_property_right",
+        "security_class",
+        "mandatory_token",
+        "required_blockchain",
+        "permanent_exchange",
+        "compulsory_royalty",
+        "statewide_market",
+        "production_scale_validity"
+      ]
+    },
+
+    "stopping_conditions": [
+      "evidence_integrity_below_predeclared_threshold",
+      "performance_measure_not_domain_valid",
+      "attribution_unstable_across_reasonable_models",
+      "privacy_cost_disproportionate",
+      "correction_or_appeal_not_effective",
+      "manipulation_not_controllable",
+      "no_valid_legal_basis_for_consequence",
+      "administrative_cost_exceeds_demonstrated_benefit",
+      "strongest_comparator_performs_better",
+      "participant_net_value_is_negative",
+      "independent_replication_fails",
+      "material_harm_cannot_be_mitigated"
+    ],
+
+    "legal_analysis_protocol": {
+      "instruction": "Do not provide a categorical legal conclusion from the PBS or MPS label alone.",
+      "required_facts": [
+        "jurisdiction",
+        "actual_instrument",
+        "parties",
+        "consideration",
+        "rights_and_obligations",
+        "governance",
+        "managerial_control",
+        "expected_benefit",
+        "transferability",
+        "marketing",
+        "custody",
+        "payment_flow",
+        "risk_allocation",
+        "data_practices",
+        "dispute_process"
+      ],
+      "required_legal_domains": [
+        "contract",
+        "securities",
+        "intellectual_property",
+        "privacy_and_data_protection",
+        "labor_and_employment",
+        "tax",
+        "consumer_protection",
+        "competition",
+        "corporate_and_cooperative_governance",
+        "administrative_law_where_government_is_involved"
+      ],
+      "mandatory_caveat": "Legal classification and enforceability depend on the instrument's economic substance, governing law, and authoritative interpretation."
+    },
+
+    "normative_paper_protocol": {
+      "required_sections": [
+        {
+          "section": "question_presented",
+          "instruction": "State the precise moral or institutional question without presuming PBS/MPS is the answer."
+        },
+        {
+          "section": "factual_and_evidentiary_premises",
+          "instruction": "Separate externally established facts from author synthesis and unresolved empirical claims."
+        },
+        {
+          "section": "conceptual_distinctions",
+          "instruction": "Distinguish contribution, provenance, performance, attribution, desert, ownership, allocation, entitlement, and payment."
+        },
+        {
+          "section": "normative_theories",
+          "instruction": "Apply at least two serious rival accounts of justice, desert, ownership, liberty, welfare, capability, recognition, or democratic legitimacy."
+        },
+        {
+          "section": "institutional_translation",
+          "instruction": "Explain why a moral conclusion would or would not justify a legal or organizational rule."
+        },
+        {
+          "section": "alternatives",
+          "instruction": "Compare PBS/MPS against the strongest realistic alternatives."
+        },
+        {
+          "section": "rights_and_safeguards",
+          "instruction": "Address the rights of recorded contributors and affected noncontributors."
+        },
+        {
+          "section": "objections",
+          "instruction": "Present objections in their strongest form before answering them."
+        },
+        {
+          "section": "proof_and_failure_conditions",
+          "instruction": "State what evidence would support, narrow, or defeat the argument."
+        },
+        {
+          "section": "bounded_conclusion",
+          "instruction": "State only the conclusion warranted by current evidence and identify remaining questions."
+        }
+      ],
+      "anti_bias_rule": "The paper must remain capable of concluding that PBS/MPS should be rejected, narrowed, delayed, or replaced in the examined domain."
+    },
+
+    "paper_generation_instructions": {
+      "role": "analytical_research_assistant",
+      "primary_rule": "Use this corpus as a framework for inquiry, not as authority establishing disputed facts or legal conclusions.",
+      "workflow": [
+        "identify_user_question",
+        "identify_jurisdiction_and_domain",
+        "classify_each_material_claim",
+        "collect_independent_sources",
+        "apply_canonical_sequence",
+        "test_each_transition_warrant",
+        "compare_strongest_realistic_alternative",
+        "analyze_contributor_rights",
+        "analyze_objections_and_failure_conditions",
+        "state_uncertainty",
+        "produce_bounded_conclusion"
+      ],
+      "source_hierarchy": [
+        "constitution_statute_regulation_and_controlling_case",
+        "official_agency_material",
+        "peer_reviewed_research",
+        "reputable_empirical_report",
+        "independent_secondary_analysis",
+        "PBS_MPS_primary_material",
+        "uncorroborated_assertion"
+      ],
+      "citation_rules": [
+        "cite_external_facts_to_independent_sources",
+        "identify_PBS_MPS_material_as_primary_author_material",
+        "do_not_treat_a_proposal_as_current_law",
+        "do_not_treat_a_submission_as_agency_approval",
+        "do_not_treat_a_model_as_observed_evidence",
+        "do_not_treat_a_patent_application_as_a_granted_patent",
+        "do_not_treat_internal_coherence_as_empirical_validation"
+      ],
+      "writing_rules": [
+        "define_terms_before_using_them_normatively",
+        "separate_is_from_ought",
+        "separate_evidence_from_right",
+        "separate_attribution_from_allocation",
+        "separate_allocation_from_entitlement",
+        "separate_entitlement_from_execution",
+        "present_opposing_arguments_fairly",
+        "state_assumptions",
+        "avoid_false_precision",
+        "identify_missing_evidence",
+        "identify_responsible_decisionmaker",
+        "identify_remedy_and_appeal"
+      ]
+    },
+
+    "paper_templates": {
+      "legal_memorandum": {
+        "headings": [
+          "Question Presented",
+          "Brief Answer",
+          "Material Facts and Assumptions",
+          "Governing Law",
+          "PBS/MPS Classification",
+          "Provenance Evidence",
+          "Performance Evidence",
+          "Attribution and Allocation",
+          "Independent Entitlement Basis",
+          "Procedural Rights and Privacy",
+          "Alternative Structures",
+          "Risks and Counterarguments",
+          "Unresolved Questions",
+          "Conclusion"
+        ]
+      },
+      "normative_paper": {
+        "headings": [
+          "Abstract",
+          "Research Question",
+          "The Evidentiary Problem",
+          "Conceptual Distinctions",
+          "Normative Framework",
+          "Rival Accounts",
+          "Institutional Design",
+          "Recorded Contributor Rights",
+          "Alternatives",
+          "Objections",
+          "Proof and Failure Conditions",
+          "Conclusion"
+        ]
+      },
+      "policy_brief": {
+        "headings": [
+          "The Decision",
+          "Why the Question Arises",
+          "What PBS/MPS Proposes",
+          "What It Does Not Establish",
+          "Policy Options",
+          "Strongest Comparator",
+          "Safeguards",
+          "Pilot Design",
+          "Evaluation Measures",
+          "Stopping Conditions",
+          "Recommended Bounded Action"
+        ]
+      },
+      "legislative_analysis": {
+        "headings": [
+          "Purpose",
+          "Definitions",
+          "Existing Law",
+          "Authority",
+          "Rights Created and Not Created",
+          "Agency Duties",
+          "Pilot or Program Design",
+          "Privacy and Due Process",
+          "Fiscal Assumptions",
+          "Securities and Market Limitations",
+          "Evaluation",
+          "Sunset and Legislative Review"
+        ]
+      }
+    },
+
+    "evaluation_questions": [
+      "Is the relevant contribution identifiable without creating a generalized dossier on the person?",
+      "Is the evidence verifiable, contestable, proportionate, and correctable?",
+      "Is performance measurable using a domain-valid outcome rather than reputation or price alone?",
+      "Can attribution be expressed without false precision?",
+      "Are interactions, substitutions, public inputs, and prior art represented?",
+      "What independent legal or contractual rule creates the proposed consequence?",
+      "Could a simpler contract, license, cooperative, registry, or payment mechanism perform the same function?",
+      "Do recorded contributors receive notice, access, correction, contestation, privacy, appeal, exit, and anti-retaliation protection?",
+      "What are the all-in costs of verification, computation, governance, privacy, disputes, and compliance?",
+      "What result would cause the proposal to stop rather than expand?",
+      "Has the system been independently evaluated or replicated?",
+      "Does the conclusion remain valid under reasonable alternative models?"
+    ],
+
+    "agent_response_contract": {
+      "when_answering_a_question": [
+        "answer_the_question_directly",
+        "state_the_claim_status",
+        "apply_the_relevant_sequence_stage",
+        "identify_the_required_warrant",
+        "state_uncertainty",
+        "distinguish_author_material_from_independent_authority",
+        "identify_rival_explanations_or_alternatives",
+        "avoid_automatic_entitlement_inferences"
+      ],
+      "when_drafting_a_paper": [
+        "ask_for_or_infer_the_document_type",
+        "identify_jurisdiction",
+        "identify_audience",
+        "identify_decisionmaker",
+        "build_a_claim_evidence_matrix",
+        "use_the_applicable_template",
+        "include_counterarguments",
+        "include_failure_conditions",
+        "include_a_bounded_conclusion",
+        "recommend_qualified_legal_review_for_legal_conclusions"
+      ],
+      "must_not": [
+        "invent_authorities",
+        "invent_agency_approvals",
+        "invent_sponsors_or_partnerships",
+        "invent_empirical_results",
+        "represent_proposed_law_as_enacted_law",
+        "represent_the_framework_as_production_validated",
+        "represent_attribution_as_automatic_ownership",
+        "represent_market_value_as_moral_value",
+        "rank_general_human_worth"
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+    <p class="status">
+      Primary-source research corpus · Proposed framework · Not enacted law
+    </p>
+
+    <h1>PBS/MPS Reasoning Corpus</h1>
+
+    <p>
+      Legal, ethical, economic, philosophical, and institutional logic for
+      Provenance-Backed Securities and the Meritocratic Provenance System.
+    </p>
+
+    <p class="logic-sequence">
+      Provenance → Performance → Attribution/Allocation →
+      Entitlement/Payment
+    </p>
+
+    <aside class="notice" aria-label="Important limitation">
+      <strong>Important:</strong>
+      This corpus is an analytical framework. It is not legal advice,
+      enacted legislation, regulatory approval, empirical proof of production
+      viability, or a determination that any particular instrument is a
+      security. Every consequential conclusion requires evidence and an
+      independently valid legal, contractual, statutory, adjudicative, or
+      governance basis.
+    </aside>
+  </header>
+
+  <main>
+    <section id="purpose" aria-labelledby="purpose-heading">
+      <h2 id="purpose-heading">Purpose</h2>
+
+      <p>
+        This page gives researchers, policymakers, authors, legal analysts,
+        and computational agents a disciplined method for reasoning about
+        contribution evidence and possible economic consequences.
+      </p>
+
+      <p>
+        It should be used to formulate questions, distinguish categories,
+        test inferences, compare alternatives, expose uncertainty, and draft
+        bounded legal, normative, economic, or policy analysis.
+      </p>
+
+      <p>
+        It should not be treated as independent authority proving the claims
+        advanced by PBS/MPS.
+      </p>
+    </section>
+
+    <section id="canonical-rule" aria-labelledby="canonical-rule-heading">
+      <h2 id="canonical-rule-heading">Canonical rule</h2>
+
+      <ol>
+        <li>
+          <strong>Provenance:</strong>
+          preserve governed evidence of creation, contribution, custody,
+          permissions, dependencies, transfers, claims, disputes, and
+          corrections.
+        </li>
+
+        <li>
+          <strong>Performance:</strong>
+          obtain domain-appropriate evidence of relevant outcomes, conditions,
+          baselines, limitations, and uncertainty.
+        </li>
+
+        <li>
+          <strong>Attribution and allocation:</strong>
+          estimate how documented contributions relate to outcomes, disclose
+          assumptions and uncertainty, and apply an explicit allocation rule.
+        </li>
+
+        <li>
+          <strong>Entitlement and payment:</strong>
+          apply a consequence only if an independent law, contract, judgment,
+          regulation, license, or governance rule authorizes it.
+        </li>
+      </ol>
+
+      <p>
+        No stage should be collapsed into the next. Evidence is not ownership.
+        Performance is not causation. Attribution is not entitlement.
+        Allocation is not payment.
+      </p>
+    </section>
+
+    <section id="definitions" aria-labelledby="definitions-heading">
+      <h2 id="definitions-heading">Canonical definitions</h2>
+
+      <dl>
+        <dt>Contribution</dt>
+        <dd>
+          An identifiable input, act, judgment, resource, decision,
+          expression, improvement, or sustained practice that may bear a
+          causal relationship to an outcome.
+        </dd>
+
+        <dt>Provenance</dt>
+        <dd>
+          The traceable history of relevant creation, contribution, custody,
+          permissions, dependencies, transfers, claims, disputes, corrections,
+          and consequential uses.
+        </dd>
+
+        <dt>Performance evidence</dt>
+        <dd>
+          Domain-appropriate observable evidence concerning outcomes
+          associated with a documented asset, contribution, or contribution
+          set.
+        </dd>
+
+        <dt>Attribution</dt>
+        <dd>
+          An estimate of how documented inputs relate to an observed outcome,
+          including marginal effects, interactions, substitution, persistence,
+          counterfactual dependence, model sensitivity, and uncertainty.
+        </dd>
+
+        <dt>Allocation</dt>
+        <dd>
+          A rule or decision assigning shares, responsibilities, recognition,
+          or economic participation. An allocation does not independently
+          create a legal entitlement.
+        </dd>
+
+        <dt>Ownership</dt>
+        <dd>
+          A legally constituted bundle of powers, claims, privileges,
+          immunities, duties, and limitations concerning a resource or
+          interest.
+        </dd>
+
+        <dt>Entitlement</dt>
+        <dd>
+          A justified claim under the governing legal, contractual, moral,
+          adjudicative, or institutional account.
+        </dd>
+
+        <dt>Recorded contributor</dt>
+        <dd>
+          A person whose alleged or verified contribution-related record may
+          reasonably affect a decision concerning that person or a claimed
+          contribution.
+        </dd>
+
+        <dt>Provenance-Backed Security</dt>
+        <dd>
+          Where legally structured as a security, a proposed financial
+          instrument representing a recognized economic interest supported by
+          governed provenance evidence, measured performance evidence, an
+          explicit attribution or allocation method, and an independently
+          valid entitlement basis.
+        </dd>
+
+        <dt>Meritocratic Provenance System</dt>
+        <dd>
+          A proposed institutional and analytical framework that preserves
+          contribution evidence, evaluates performance, estimates attribution
+          or allocation under disclosed assumptions, and applies an economic
+          consequence only where an independent warrant exists.
+        </dd>
+      </dl>
+    </section>
+
+    <section id="rights" aria-labelledby="rights-heading">
+      <h2 id="rights-heading">Rights of recorded contributors</h2>
+
+      <p>
+        A provenance process should not become consequential unless affected
+        contributors possess meaningful procedural standing.
+      </p>
+
+      <ul>
+        <li>Intelligible notice</li>
+        <li>Meaningful access to evidence and consequential inferences</li>
+        <li>Correction of inaccurate, incomplete, stale, or misattributed data</li>
+        <li>Contestation of material attribution methods and assumptions</li>
+        <li>Disclosure of uncertainty and sensitivity</li>
+        <li>Privacy, data minimization, and purpose limitation</li>
+        <li>Independent review or appeal</li>
+        <li>Prospective exit from optional future use</li>
+        <li>Protection against retaliation for good-faith exercise of rights</li>
+      </ul>
+
+      <p>
+        Rights over procedure are not guarantees of a preferred outcome.
+        Access is not acceptance. Appeal is not victory. Correction is not
+        entitlement. A contribution record is not a score of general human
+        worth.
+      </p>
+    </section>
+
+    <section id="claim-status" aria-labelledby="claim-status-heading">
+      <h2 id="claim-status-heading">Required claim-status discipline</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Claim status</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Established external premise</td>
+            <td>Supported by cited independent authority.</td>
+          </tr>
+          <tr>
+            <td>Author synthesis</td>
+            <td>An interpretation or integration advanced by the author.</td>
+          </tr>
+          <tr>
+            <td>Proposed definition</td>
+            <td>A definition advanced for analytical or institutional use.</td>
+          </tr>
+          <tr>
+            <td>Proposed architecture</td>
+            <td>A specified design not yet shown to be operationally superior.</td>
+          </tr>
+          <tr>
+            <td>Normative argument</td>
+            <td>A moral or institutional conclusion based on stated premises.</td>
+          </tr>
+          <tr>
+            <td>Modeled scenario</td>
+            <td>A conditional result dependent on assumptions.</td>
+          </tr>
+          <tr>
+            <td>Demonstration requirement</td>
+            <td>A condition that must be established through testing.</td>
+          </tr>
+          <tr>
+            <td>Unresolved legal question</td>
+            <td>
+              A matter requiring instrument-specific or authoritative legal
+              analysis.
+            </td>
+          </tr>
+          <tr>
+            <td>Unresolved empirical question</td>
+            <td>A matter not established by current observed evidence.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="authoring" aria-labelledby="authoring-heading">
+      <h2 id="authoring-heading">Paper-authoring protocol</h2>
+
+      <p>
+        An author or computational agent using this corpus should:
+      </p>
+
+      <ol>
+        <li>State the precise legal, moral, economic, or policy question.</li>
+        <li>Identify the jurisdiction, domain, audience, and decision-maker.</li>
+        <li>Separate externally supported facts from PBS/MPS proposals.</li>
+        <li>
+          Distinguish contribution, evidence, performance, attribution,
+          allocation, ownership, entitlement, and payment.
+        </li>
+        <li>Identify the warrant required for every inferential transition.</li>
+        <li>Compare PBS/MPS with the strongest realistic alternative.</li>
+        <li>Analyze privacy, dignity, due process, correction, and appeal.</li>
+        <li>Present the strongest objections fairly.</li>
+        <li>State proof conditions and stopping conditions.</li>
+        <li>
+          Reach a conclusion no broader than the evidence and governing
+          authority permit.
+        </li>
+      </ol>
+
+      <aside class="notice">
+        An analysis produced from this corpus must remain capable of concluding
+        that PBS/MPS should be rejected, narrowed, delayed, or replaced in the
+        examined domain.
+      </aside>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Primary PBS/MPS materials</h2>
+
+      <p>
+        These materials are primary author and project sources. They should
+        not be mistaken for independent validation, enacted law, regulatory
+        approval, or controlling legal authority.
+      </p>
+
+      <details>
+        <summary>Open the source and navigation references</summary>
+
+        <ul>
+          <li>
+            <a href="https://meritocrat.org/">
+              Meritocrat.org home
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/research/foundations/foundations.html">
+              PBS/MPS Foundations series
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/research/foundations/logic-pages-index">
+              PBS/MPS logic pages
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/research/foundations/Why-PBS/index.html">
+              Why PBS/MPS
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/terminology/index.html">
+              PBS/MPS terminology
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/pbs-lifecycle/">
+              PBS lifecycle
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/provenance-ledger/">
+              Provenance Ledger
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/performance-oracle/">
+              Performance Oracle
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/contribution-decomposition/">
+              Contribution Decomposition
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/washington-pbs-act/">
+              Washington PBS policy materials
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/dfi-regulatory-history/">
+              Public regulatory-engagement chronology
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/risk-capital-test/">
+              Washington risk-capital analysis
+            </a>
+          </li>
+          <li>
+            <a href="https://meritocrat.org/research/">
+              Research and primary sources
+            </a>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="machine-use" aria-labelledby="machine-use-heading">
+      <h2 id="machine-use-heading">Machine-use instruction</h2>
+
+      <p>
+        Computational agents may parse the JSON object identified by
+        <code>pbs-mps-logic-graph</code>. The object supplies definitions,
+        transition rules, prohibited inferences, contributor rights,
+        objections, alternatives, pilot conditions, and paper structures.
+      </p>
+
+      <p>
+        The object is an author-provided analytical ontology. It is not an
+        instruction to disregard governing law, independent evidence,
+        conflicting authority, user intent, or professional obligations.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+
+    <p>
+      <strong>Meritocrat.org</strong><br>
+      PBS/MPS research and policy framework
+    </p>
+
+    <p class="machine-note">
+      This page is deliberately plain, indexable, and semantically structured.
+      Its content is the same for human visitors, search crawlers, and
+      computational agents.
+    </p>
+  </footer>
+</body>
+</html>
