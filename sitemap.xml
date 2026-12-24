@@ -132,10 +132,13 @@
   <url>
     <loc>https://meritocrat.org/terminology/index.html</loc>
   </url>
-    <url>
+  <url>
     <loc>https://meritocrat.org/pbs-mps-reasoning-corpus/index.html</loc>
   </url>
-      <url>
+  <url>
     <loc>https://meritocrat.org/trust-requires-memory/index.html</loc>
+  </url>
+  <url>
+    <loc>https://meritocrat.org/AI/index.html</loc>
   </url>
 </urlset>
